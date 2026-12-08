@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Storage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Story Storage</h1>
+        <p>Your personal writing space</p>
+    </header>
+
+    <main>
+        <section class="create-section">
+            <h2>Create a New File</h2>
+
+            <form action="/create" method="POST">
+                <input
+                    type="text"
+                    name="filename"
+                    placeholder="Enter file name..."
+                    required
+                >
+                <button type="submit">Create File</button>
+            </form>
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="files-section">
+            <h2>My Files</h2>
+
+            {% if files %}
+                <div class="file-list">
+                    {% for file in files %}
+                        <div class="file-item">
+                            <span>📄 {{ file }}</span>
+
+                            <a href="{{ url_for('edit_file', filename=file) }}">
+                                Open
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>You haven't created any files yet.</p>
+            {% endif %}
+        </section>
+    </main>
+
+</body>
+</html>
